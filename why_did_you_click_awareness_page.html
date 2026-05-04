@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Tajawal:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#070710;color:#e8e8f4;font-family:'Space Grotesk',sans-serif;min-height:100vh;}
+
+.page{max-width:700px;margin:0 auto;position:relative;overflow:hidden;}
+
+/* grid bg */
+.page::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,50,50,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,50,50,0.04) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+
+/* scanline */
+@keyframes scan{0%{top:-2px;}100%{top:100%;}}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,50,50,0.2),transparent);animation:scan 5s linear infinite;pointer-events:none;z-index:99;}
+
+/* ── SHOCK HEADER ── */
+.shock{
+  padding:40px 32px 32px;
+  position:relative;
+  border-bottom:1px solid #1a1a2e;
+  overflow:hidden;
+}
+.shock::after{
+  content:'';position:absolute;top:-60px;left:-60px;
+  width:280px;height:280px;
+  background:radial-gradient(circle,rgba(220,30,30,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.blink{animation:blink 0.9s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+.alert-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;
+  color:#ff4444;border:1px solid rgba(255,60,60,0.4);
+  padding:5px 14px;border-radius:3px;margin-bottom:24px;
+}
+
+.shock-en{
+  font-size:46px;font-weight:800;letter-spacing:-1.5px;line-height:1;
+  position:relative;z-index:1;
+}
+.shock-en .red{color:#ff3333;}
+.shock-en .dim{color:#333;}
+
+.shock-ar{
+  font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;
+  color:#cc2222;direction:rtl;margin-top:10px;position:relative;z-index:1;
+}
+
+.shock-divider{width:52px;height:3px;background:#ff3333;margin:22px 0;position:relative;z-index:1;}
+
+.shock-desc-en{
+  font-size:14px;color:#888;line-height:1.7;max-width:500px;
+  position:relative;z-index:1;
+}
+.shock-desc-ar{
+  font-family:'Tajawal',sans-serif;font-size:14px;color:#555;
+  direction:rtl;margin-top:6px;line-height:1.8;
+  position:relative;z-index:1;
+}
+
+/* ── WHAT COULD HAPPEN ── */
+.section-label{
+  display:flex;align-items:center;gap:10px;
+  padding:20px 32px 10px;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#444;
+}
+.section-label::after{content:'';flex:1;height:1px;background:#1a1a2e;}
+
+.risks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:4px 32px 0;}
+
+.risk-card{
+  background:#0e0e1e;border:1px solid #1a1a2e;border-radius:8px;
+  padding:16px 12px;text-align:center;
+}
+.risk-card.top{border-color:rgba(255,50,50,0.25);}
+
+.risk-icon{font-size:26px;margin-bottom:8px;}
+.risk-en{font-size:12px;font-weight:700;color:#ccccee;margin-bottom:3px;}
+.risk-ar{font-family:'Tajawal',sans-serif;font-size:11px;color:#555;direction:rtl;}
+
+/* ── HOW IT WORKS ── */
+.flow{padding:4px 32px 0;display:flex;align-items:center;gap:6px;overflow-x:auto;}
+
+.flow-step{
+  flex:1;min-width:80px;background:#0e0e1e;border:1px solid #1a1a2e;
+  border-radius:6px;padding:10px 8px;text-align:center;
+}
+.flow-step.danger{background:rgba(255,30,30,0.06);border-color:rgba(255,50,50,0.3);}
+
+.flow-icon{font-size:16px;margin-bottom:4px;}
+.flow-en{font-size:10px;font-weight:700;color:#aaaacc;line-height:1.3;}
+.flow-ar{font-family:'Tajawal',sans-serif;font-size:10px;color:#555;direction:rtl;margin-top:2px;}
+.flow-sep{color:#ff3333;font-size:13px;flex-shrink:0;}
+
+/* ── PROTECT YOURSELF ── */
+.protect{padding:4px 32px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+.protect-item{
+  background:#0a0a16;border:1px solid #151525;border-radius:8px;
+  padding:14px;display:flex;gap:12px;align-items:flex-start;
+}
+.protect-num{
+  font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;
+  color:rgba(255,50,50,0.2);line-height:1;flex-shrink:0;width:28px;
+}
+.protect-en{font-size:12px;font-weight:700;color:#ccccee;margin-bottom:3px;line-height:1.4;}
+.protect-ar{font-family:'Tajawal',sans-serif;font-size:11px;color:#555;direction:rtl;line-height:1.5;}
+
+/* ── CTA ── */
+.cta{
+  margin:20px 32px;
+  background:linear-gradient(135deg,#110a0a,#1a0a0a);
+  border:1px solid rgba(255,50,50,0.35);
+  border-radius:10px;padding:22px;
+  display:flex;align-items:center;gap:18px;
+  position:relative;overflow:hidden;
+}
+.cta::after{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(255,50,50,0.1) 0%,transparent 70%);
+}
+.cta-icon{font-size:40px;flex-shrink:0;}
+.cta-en{font-size:22px;font-weight:800;color:#ff4444;letter-spacing:-0.5px;}
+.cta-ar{font-family:'Tajawal',sans-serif;font-size:17px;color:#aa2222;direction:rtl;margin-top:3px;font-weight:700;}
+
+/* ── FOOTER ── */
+.footer{
+  background:#050508;border-top:1px solid #111;
+  padding:14px 32px;display:flex;align-items:center;justify-content:space-between;
+}
+.footer-l{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#333;}
+.footer-l span{color:#ff4444;}
+.footer-r{font-family:'Tajawal',sans-serif;font-size:11px;color:#2a2a3a;direction:rtl;}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="scan"></div>
+
+<!-- SHOCK HEADER -->
+<div class="shock">
+  <div class="alert-tag"><span class="blink">■</span> SECURITY AWARENESS / توعية أمنية</div>
+
+  <div class="shock-en">
+    Why Did<br>
+    You <span class="red">Click?</span>
+  </div>
+  <div class="shock-ar">لماذا ضغطت على الرابط؟</div>
+
+  <div class="shock-divider"></div>
+
+  <div class="shock-desc-en">You just clicked an unknown link — or scanned an unknown QR code. In a real attack, that single action could have handed an attacker full access to your device and data.</div>
+  <div class="shock-desc-ar">للتو ضغطت على رابط مجهول — أو مسحت كود QR لا تعرف وجهته. في هجوم حقيقي، كان هذا يكفي لمنح المهاجم وصولاً كاملاً لجهازك وبياناتك.</div>
+</div>
+
+<!-- WHAT COULD HAPPEN -->
+<div class="section-label">WHAT COULD HAVE HAPPENED / ماذا كان يمكن أن يحدث</div>
+
+<div class="risks">
+  <div class="risk-card top">
+    <div class="risk-icon">🔑</div>
+    <div class="risk-en">Session Hijacking</div>
+    <div class="risk-ar">سرقة جلسة الحساب</div>
+  </div>
+  <div class="risk-card top">
+    <div class="risk-icon">📂</div>
+    <div class="risk-en">Data Theft</div>
+    <div class="risk-ar">سرقة بياناتك الشخصية</div>
+  </div>
+  <div class="risk-card top">
+    <div class="risk-icon">🦠</div>
+    <div class="risk-en">Malware Install</div>
+    <div class="risk-ar">تثبيت برامج خبيثة</div>
+  </div>
+  <div class="risk-card">
+    <div class="risk-icon">💳</div>
+    <div class="risk-en">Financial Fraud</div>
+    <div class="risk-ar">احتيال مالي</div>
+  </div>
+  <div class="risk-card">
+    <div class="risk-icon">📷</div>
+    <div class="risk-en">Camera & Mic Access</div>
+    <div class="risk-ar">الوصول للكاميرا والميك</div>
+  </div>
+  <div class="risk-card">
+    <div class="risk-icon">🔒</div>
+    <div class="risk-en">Ransomware Lock</div>
+    <div class="risk-ar">تشفير وتأمين جهازك</div>
+  </div>
+</div>
+
+<!-- ATTACK FLOW -->
+<div class="section-label" style="margin-top:14px;">HOW THE ATTACK WORKS / كيف يعمل الهجوم</div>
+
+<div class="flow">
+  <div class="flow-step">
+    <div class="flow-icon">🔗</div>
+    <div class="flow-en">Fake Link Created</div>
+    <div class="flow-ar">صياغة الرابط</div>
+  </div>
+  <div class="flow-sep">→</div>
+  <div class="flow-step">
+    <div class="flow-icon">📨</div>
+    <div class="flow-en">Sent to Victim</div>
+    <div class="flow-ar">يصل إليك</div>
+  </div>
+  <div class="flow-sep">→</div>
+  <div class="flow-step danger">
+    <div class="flow-icon">👆</div>
+    <div class="flow-en">You Click</div>
+    <div class="flow-ar">تضغط ← أنت هنا</div>
+  </div>
+  <div class="flow-sep">→</div>
+  <div class="flow-step danger">
+    <div class="flow-icon">💀</div>
+    <div class="flow-en">System Owned</div>
+    <div class="flow-ar">الاختراق</div>
+  </div>
+  <div class="flow-sep">→</div>
+  <div class="flow-step">
+    <div class="flow-icon">🛡️</div>
+    <div class="flow-en">Detect & Defend</div>
+    <div class="flow-ar">الكشف والدفاع</div>
+  </div>
+</div>
+
+<!-- PROTECT -->
+<div class="section-label" style="margin-top:14px;">HOW TO PROTECT YOURSELF / كيف تحمي نفسك</div>
+
+<div class="protect">
+  <div class="protect-item">
+    <div class="protect-num">01</div>
+    <div>
+      <div class="protect-en">Check the URL before clicking — even if it looks official</div>
+      <div class="protect-ar">افحص الرابط قبل الضغط حتى لو يبدو رسمياً</div>
+    </div>
+  </div>
+  <div class="protect-item">
+    <div class="protect-num">02</div>
+    <div>
+      <div class="protect-en">Never scan QR codes from unknown sources</div>
+      <div class="protect-ar">لا تمسح QR من مصادر مجهولة أو غير موثوقة</div>
+    </div>
+  </div>
+  <div class="protect-item">
+    <div class="protect-num">03</div>
+    <div>
+      <div class="protect-en">Urgency is a red flag — attackers create panic on purpose</div>
+      <div class="protect-ar">الاستعجال علامة خطر — المهاجم يصنع الذعر عن قصد</div>
+    </div>
+  </div>
+  <div class="protect-item">
+    <div class="protect-num">04</div>
+    <div>
+      <div class="protect-en">Contact the organization directly through their official site</div>
+      <div class="protect-ar">تواصل مع الجهة مباشرة عبر موقعها الرسمي فقط</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-icon">🖱️</div>
+  <div>
+    <div class="cta-en">Think Before You Click.</div>
+    <div class="cta-ar">فكّر قبل أن تضغط.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-l"><span>Malicious Link Attack</span> · Awareness Campaign</div>
+  <div class="footer-r">حملة توعية · الروابط الخبيثة</div>
+</div>
+
+</div>
+</body>
+</html>
